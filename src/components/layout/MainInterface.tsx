@@ -35,6 +35,7 @@ export function MainInterface() {
       {/* Content */}
       <div className="content-wrapper">
         <Sidebar />
+        <p>Hello, Git test</p>
         <LessonContent />
       </div>
     </div>
