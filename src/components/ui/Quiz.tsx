@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Brain, CheckCircle, XCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Quiz as QuizType } from '../../types';
@@ -8,10 +8,17 @@ interface QuizProps {
   lessonId: string;
 }
 
-export function Quiz({ quiz }: QuizProps) {
+export function Quiz({ quiz, lessonId }: QuizProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showExplanation, setShowExplanation] = useState(false);
   const [answered, setAnswered] = useState(false);
+
+  // ADDED: Reset quiz state when lesson changes to ensure fresh quiz for each concept
+  useEffect(() => {
+    setSelectedAnswer(null);
+    setShowExplanation(false);
+    setAnswered(false);
+  }, [lessonId]);
 
   const handleOptionClick = (index: number) => {
     if (answered) return;
@@ -80,18 +87,42 @@ export function Quiz({ quiz }: QuizProps) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <strong>Explanation:</strong> {quiz.options[selectedAnswer].explanation}
-            <div style={{ marginTop: '15px' }}>
-              <motion.button
-                className="btn btn-secondary"
-                onClick={resetQuiz}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                style={{ fontSize: '12px', padding: '8px 16px' }}
-              >
-                Try Again
-              </motion.button>
-            </div>
+            {/* EDITED: Conditional feedback display - success message for correct answers, error message for wrong answers */}
+            {quiz.options[selectedAnswer].isCorrect ? (
+              // ADDED: Success feedback section with green styling and no Try Again button
+              <div className="quiz-feedback-success">
+                <div className="feedback-message">
+                  <CheckCircle size={20} style={{ color: '#28a745' }} />
+                  <strong style={{ color: '#28a745' }}>Correct!</strong>
+                </div>
+                <div className="feedback-explanation">
+                  <strong>Explanation:</strong> {quiz.options[selectedAnswer].explanation}
+                </div>
+              </div>
+            ) : (
+              // ADDED: Error feedback section with red styling and Try Again button
+              <div className="quiz-feedback-error">
+                <div className="feedback-message">
+                  <XCircle size={20} style={{ color: '#dc3545' }} />
+                  <strong style={{ color: '#dc3545' }}>Oops! The answer is wrong</strong>
+                </div>
+                <div className="feedback-explanation">
+                  <strong>Explanation:</strong> {quiz.options[selectedAnswer].explanation}
+                </div>
+                {/* EDITED: Try Again button now only appears for wrong answers */}
+                <div style={{ marginTop: '15px' }}>
+                  <motion.button
+                    className="btn btn-secondary"
+                    onClick={resetQuiz}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    style={{ fontSize: '12px', padding: '8px 16px' }}
+                  >
+                    Try Again
+                  </motion.button>
+                </div>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

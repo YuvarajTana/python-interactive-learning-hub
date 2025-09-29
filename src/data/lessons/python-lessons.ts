@@ -1,9 +1,18 @@
+// ENHANCED: Python lessons with comprehensive programming content and 5-line descriptions
 import type { Category } from '../../types';
 
 export const pythonCategory: Category = {
   id: 'python',
   name: 'Python Concepts',
   icon: '🐍',
+  // ADDED: 5-line description about Python fundamentals and skills
+  description: [
+    "Master the fundamentals of Python programming with comprehensive lessons covering syntax, data structures, and core concepts.",
+    "Learn object-oriented programming principles, file handling, error management, and advanced Python features.",
+    "Explore Python's powerful libraries and modules that make it perfect for automation, scripting, and development.",
+    "Build real-world projects and applications while understanding best practices and coding standards.",
+    "Develop problem-solving skills through hands-on coding exercises and interactive challenges."
+  ],
   lessons: [
     {
       id: 'core-concepts',
@@ -18,30 +27,45 @@ export const pythonCategory: Category = {
         codeExample: {
           language: 'python',
           filename: 'core_concepts.py',
-          code: `# Syntax & Variables
+          examples: [
+            {
+              title: "Syntax & Variables",
+              description: "Learn how to define variables and understand Python's basic data types.",
+              code: `# Syntax & Variables
 name = "Alice"           # String
 age = 25                # Integer  
 height = 5.6            # Float
 is_student = True       # Boolean
 skills = ["Python", "JavaScript", "SQL"]  # List
 profile = {"name": name, "age": age}      # Dictionary
-
-# Control Structures
+            `.trim()
+            },
+            {
+              title: "Control Structures",
+              description: "Use if-elif-else to control the flow based on conditions.",
+              code: `# Control Structures
 if age >= 18:
     status = "adult"
 elif age >= 13:
     status = "teenager"
 else:
     status = "child"
-
-# Loops and Functions
+           `.trim()
+            },
+            {
+              title: "Loops and Functions",
+              description: "Use functions to encapsulate logic and loops to repeat tasks.",
+              code: `# Loops and Functions
 def greet_skills(name, skills):
     print(f"Hello {name}!")
     for i, skill in enumerate(skills, 1):
         print(f"  {i}. {skill}")
 
-greet_skills(name, skills)`
-        },
+greet_skills(name, skills)
+          `.trim()
+            }
+        ]
+      },
         interactiveCode: {
           defaultCode: `# Core Python Concepts Demo
 def analyze_data(data_list):
@@ -107,7 +131,7 @@ Average score: 87.8`
             { text: 'dict = <key: value, key2: value2>', isCorrect: false, explanation: 'Angle brackets are not used for dictionaries in Python.' }
           ]
         }
-      }
+      }  
     },
     {
       id: 'data-structures',
@@ -122,33 +146,51 @@ Average score: 87.8`
         codeExample: {
           language: 'python',
           filename: 'data_structures.py',
-          code: `# Lists - Ordered, mutable collections
+          examples: [
+            {
+              title: 'Lists',
+              description: 'Lists are ordered and mutable collections used for storing sequences of items.',
+              code: `# Lists - Ordered, mutable collections
 fruits = ["apple", "banana", "cherry"]
 fruits.append("orange")
 fruits.insert(1, "grape")
 print(f"Fruits: {fruits}")
 print(f"First fruit: {fruits[0]}")
 print(f"Last two: {fruits[-2:]}")
-
-# Dictionaries - Key-value pairs
+              `.trim()
+            },
+            {
+              title: 'Dictionaries',
+              description: 'Dictionaries store data as key-value pairs for quick lookups.',
+              code: `# Dictionaries - Key-value pairs
 student = {
     "name": "Alice",
     "age": 20,
     "grades": [85, 92, 78],
-    "active": True
+    "active": True 
 }
 student["major"] = "Computer Science"
 print(f"Student: {student['name']}, Age: {student['age']}")
-
-# Sets - Unique elements
+              `.trim()
+            },
+            {
+              title: 'Sets',
+              description: 'Sets are unordered collections of unique items.',
+              code: `# Sets - Unique elements
 colors = {"red", "blue", "green", "red"}  # Duplicate "red" removed
 colors.add("yellow")
 print(f"Unique colors: {colors}")
-
-# Tuples - Immutable sequences
+              `.trim()
+            },
+            {
+              title: 'Tuples',
+              description: 'Tuples are immutable sequences useful for grouping fixed collections of items.',
+              code: `# Tuples - Immutable sequences
 coordinates = (10, 20)
 x, y = coordinates  # Unpacking
 print(f"Point at ({x}, {y})")`
+            }
+          ]
         },
         interactiveCode: {
           defaultCode: `# Data Structures Playground
@@ -282,7 +324,8 @@ account = BankAccount("Alice", 1000)
 print(account.deposit(500))
 print(account.withdraw(200))
 print(f"Current balance: $\\{account.balance}")`
-        },
+        
+      },
         interactiveCode: {
           defaultCode: `# Object-Oriented Programming Demo
 class BankAccount:
@@ -374,8 +417,9 @@ Transactions: 1`
             { text: 'To make a method private', isCorrect: false, explanation: 'Python uses naming conventions (underscore prefix) for privacy, not decorators.' }
           ]
         }
-      }
+      }  
     },
+  
     {
       id: 'pythonic-performance',
       title: 'Pythonic & Performance-Oriented Code',
@@ -389,11 +433,13 @@ Transactions: 1`
         codeExample: {
           language: 'python',
           filename: 'advanced_python.py',
+          examples: [
+        {
+          title: 'Decorator',
+          description: 'Decorators dynamically wrap a function to add behavior before or after execution. Common for logging, timing, or access control.',
           code: `from typing import Generator, Iterator
 import functools
 import time
-
-# Decorator example
 def timing_decorator(func):
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
@@ -401,16 +447,23 @@ def timing_decorator(func):
         result = func(*args, **kwargs)
         print(f"{func.__name__} took {time.time() - start:.4f} seconds")
         return result
-    return wrapper
-
-# Generator example
+    return wrapper`
+         
+          },
+          {
+            title: 'Generator',
+            description: 'Generators yield values one at a time using the yield keyword. This example produces Fibonacci numbers.',
+            code: `# Generator example
 def fibonacci_generator(n: int) -> Generator[int, None, None]:
     a, b = 0, 1
     for _ in range(n):
         yield a
-        a, b = b, a + b
-
-# Context manager example
+        a, b = b, a + b`
+          },
+          {
+            title: 'Context Manager',
+            description: 'Context managers handle resource setup and cleanup automatically using __enter__ and __exit__.',
+            code: `# Context manager example
 class FileProcessor:
     def __init__(self, filename: str):
         self.filename = filename
@@ -422,16 +475,24 @@ class FileProcessor:
     
     def __exit__(self, exc_type, exc_val, exc_tb):
         if self.file:
-            self.file.close()
-
-# Usage
+            self.file.close()`
+          },
+          {
+            title: 'Usage',
+            description: 'This example uses the decorator and generator together with type hints.',
+            code: `# Usage
 @timing_decorator
 def process_numbers(numbers: list[int]) -> int:
-    return sum(x**2 for x in numbers if x > 0)
-
-# Demo
+    return sum(x**2 for x in numbers if x > 0)`
+          },
+          {
+      title: 'Demo',
+      description: 'This demo shows how to use the generator defined earlier.',
+      code: `# Demo
 fib_gen = fibonacci_generator(10)
 print(list(fib_gen))`
+          }
+        ]
         },
         interactiveCode: {
           defaultCode: `# Advanced Python Concepts Demo
@@ -575,6 +636,8 @@ myproject/
 ├── requirements.txt
 ├── setup.py
 └── README.md`
+        
+        
         },
         interactiveCode: {
           defaultCode: `# Python Ecosystem Best Practices Demo

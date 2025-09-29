@@ -1,9 +1,18 @@
+// ENHANCED: Data Analyst lessons with comprehensive data science content and 5-line descriptions
 import type { Category } from '../../types';
 
 export const dataAnalystCategory: Category = {
   id: 'data-analyst',
   name: 'Data Analyst Skills',
   icon: '📊',
+  // ADDED: 5-line description about data analysis skills and tools
+  description: [
+    "Master essential data analysis skills using Python libraries like Pandas, NumPy, and Matplotlib for data manipulation.",
+    "Learn data cleaning, transformation, statistical analysis, and visualization techniques for real-world datasets.",
+    "Develop expertise in exploratory data analysis, hypothesis testing, and drawing actionable insights from data.",
+    "Build interactive dashboards, create compelling visualizations, and present findings to stakeholders effectively.",
+    "Apply machine learning basics, automate data workflows, and work with databases for comprehensive data solutions."
+  ],
   lessons: [
     {
       id: 'pandas-fundamentals',

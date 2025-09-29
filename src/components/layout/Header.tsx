@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from '../../hooks/useAppContext';
 
 export function Header() {
-  const { state, dispatch, searchResults, progressData } = useAppContext();
+  const { state, dispatch, searchResults } = useAppContext();
   const [showSearchResults, setShowSearchResults] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -61,19 +61,33 @@ export function Header() {
   return (
     <>
       <header className="header">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h1 className="header-title">🐍 Python Web Dev Academy</h1>
-          <p className="header-subtitle">
-            Master Python, Flask & FastAPI with beautiful, interactive code examples
-          </p>
-        </motion.div>
+        {/* Enhanced Header Content */}
+        <div className="header-content">
+          <motion.div
+            className="header-text"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h1 className="header-title">
+              <span className="title-emoji">🐍</span>
+              Python Web Dev Academy
+              <span className="title-sparkle">✨</span>
+            </h1>
+            <p className="header-subtitle">
+              Master Python, Flask & FastAPI with beautiful, interactive code examples
+            </p>
+          </motion.div>
+        </div>
 
-        {/* Search Bar */}
-        <div className="search-container" ref={searchInputRef}>
+        {/* Enhanced Search Bar */}
+        <motion.div 
+          className="search-container" 
+          ref={searchInputRef}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
           <div className="search-input-wrapper">
             <Search className="search-icon" size={20} />
             <input
@@ -120,7 +134,7 @@ export function Header() {
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
+        </motion.div>
 
         {/* Shortcuts Help */}
         <div className="shortcuts-help">
@@ -130,20 +144,37 @@ export function Header() {
           </button>
         </div>
 
-        {/* Progress Bar */}
-        <div className="progress-container">
-          <div className="progress-bar">
+        {/* Enhanced Progress Bar */}
+        <motion.div 
+          className="enhanced-progress-container"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
+          <div className="progress-info">
+            <span className="progress-label">Overall Progress</span>
+          </div>
+          <div className="enhanced-progress-bar">
             <motion.div
-              className="progress-fill"
+              className="enhanced-progress-fill"
               initial={{ width: 0 }}
-              animate={{ width: `${progressData.percentage}%` }}
-              transition={{ duration: 0.5 }}
+              animate={{ width: '0%' }}
+              transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
             />
+            <div className="progress-segments">
+              {Array.from({ length: 10 }, (_, i) => (
+                <div 
+                  key={i} 
+                  className="progress-segment"
+                />
+              ))}
+            </div>
+            <span className="progress-percentage-overlay">0%</span>
           </div>
-          <div className="progress-text">
-            {progressData.percentage}% Complete ({progressData.completed}/{progressData.total})
+          <div className="progress-stats">
+            <span>Learning in progress...</span>
           </div>
-        </div>
+        </motion.div>
       </header>
 
       {/* Shortcuts Modal */}

@@ -1,9 +1,18 @@
+// ENHANCED: Flask lessons with comprehensive web framework content and 5-line descriptions
 import type { Category } from '../../types';
 
 export const flaskCategory: Category = {
   id: 'flask',
   name: 'Flask Framework',
   icon: '🌶️',
+  // ADDED: 5-line description about Flask web framework capabilities
+  description: [
+    "Learn Flask, a lightweight and flexible Python web framework perfect for building web applications and APIs.",
+    "Master routing, templating, request handling, and session management to create dynamic web experiences.",
+    "Build RESTful APIs, handle forms, manage databases, and implement user authentication systems.",
+    "Explore Flask extensions like SQLAlchemy, WTF, and Blueprint for scalable application architecture.",
+    "Deploy Flask applications to production with proper configuration, security, and performance optimization."
+  ],
   lessons: [
     {
       id: 'flask-setup',
@@ -18,18 +27,27 @@ export const flaskCategory: Category = {
         codeExample: {
           language: 'python',
           filename: 'app.py',
-          code: `from flask import Flask, render_template, request
-
+          examples: [
+            {
+              title: 'Create Flask Application Instance',
+              description: 'Initialize a Flask app with a secret key for session management.',
+              code: `from flask import Flask, render_template, request
 # Create Flask application instance
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'your-secret-key-here'
-
-# Basic route
+app.config['SECRET_KEY'] = 'your-secret-key-here'`
+            },
+            {
+          title: 'Basic Route',
+          description: 'Defines the home route for the app, returning a simple HTML greeting.',
+          code: `# Basic route
 @app.route('/')
 def home():
-    return '<h1>Welcome to Flask!</h1><p>A micro web framework for Python.</p>'
-
-# Route with parameter
+    return '<h1>Welcome to Flask!</h1><p>A micro web framework for Python.</p>'`
+            },
+            {
+          title: 'Route with Parameter',
+          description: 'Capture dynamic parts of the URL using <username>.',
+          code: `# Route with parameter
 @app.route('/user/<username>')
 def show_user_profile(username):
     return f'<h2>User: {username}</h2>'
@@ -42,6 +60,8 @@ def search():
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)`
+          }
+         ]
         },
         interactiveCode: {
           defaultCode: `# Flask Application Structure Demo
@@ -122,7 +142,8 @@ Available routes:
             { text: 'It sets up the database connection', isCorrect: false, explanation: 'Database connections are typically configured separately, often using Flask-SQLAlchemy.' }
           ]
         }
-      }
+     }
+      
     },
     {
       id: 'flask-routing',
@@ -137,19 +158,25 @@ Available routes:
         codeExample: {
           language: 'python',
           filename: 'routes.py',
-          code: `from flask import Flask, request, jsonify, redirect, url_for
-
+          examples: [
+            {
+              title: 'GET Route',
+              description: 'Handles read operations. This example returns a JSON list of products using the GET method.',
+              code: `from flask import Flask, request, jsonify, redirect, url_for
 app = Flask(__name__)
-
 # GET route
 @app.route('/api/products')
 def get_products():
     return jsonify([
         {"id": 1, "name": "Laptop", "price": 999},
         {"id": 2, "name": "Mouse", "price": 25}
-    ])
-
-# POST route for creating data
+    ])`
+            },
+            {
+        
+        title: 'POST Route',
+        description: 'Handles data creation. Here, new products are added via POST requests with JSON data.',
+        code: `# POST route for creating data
 @app.route('/api/products', methods=['POST'])
 def create_product():
     data = request.get_json()
@@ -157,22 +184,30 @@ def create_product():
     return jsonify({
         "message": "Product created",
         "product": data
-    }), 201
-
-# PUT route for updating
+    }), 201`
+            },
+            {
+                title: 'PUT Route',
+                description: 'Handles updates to existing records. This example updates a product based on its ID.',
+                code: `# PUT route for updating
 @app.route('/api/products/<int:product_id>', methods=['PUT'])
 def update_product(product_id):
     data = request.get_json()
     return jsonify({
         "message": f"Product {product_id} updated",
         "data": data
-    })
-
-# DELETE route
+    })`
+            },
+            {
+                title: 'DELETE Route',
+                description: 'Handles deletion of records. This example deletes a product by ID.',
+                code: `# DELETE route
 @app.route('/api/products/<int:product_id>', methods=['DELETE'])
 def delete_product(product_id):
     return jsonify({"message": f"Product {product_id} deleted"})`
-        },
+          }
+        ]
+      },  
         interactiveCode: {
           defaultCode: `# Advanced Flask Routing Demo
 from flask import Flask, request, jsonify, make_response
@@ -272,11 +307,13 @@ print(get_comments(1, "recent"))`,
             { text: 'Use @app.route("/path", methods=["GET", "POST"]) and check request.method', isCorrect: true, explanation: 'Correct! You specify multiple methods in the methods parameter and use request.method to determine the HTTP method.' },
             { text: 'Use @app.get() and @app.post() decorators', isCorrect: false, explanation: 'While some frameworks have these, Flask uses the methods parameter in @app.route().' },
             { text: 'Flask automatically handles all HTTP methods', isCorrect: false, explanation: 'Flask routes only accept GET requests by default. You must explicitly specify other methods.' }
+          
           ]
         }
       }
+    
     },
-    {
+    {  
       id: 'flask-database',
       title: 'Database Integration & Models',
       subtitle: 'Connect Flask to databases using SQLAlchemy and manage data models',
@@ -289,17 +326,22 @@ print(get_comments(1, "recent"))`,
         codeExample: {
           language: 'python',
           filename: 'models.py',
-          code: `from flask import Flask
+          examples: [
+            {
+            title: 'Flask + SQLAlchemy Setup',
+            description: 'Start by configuring your Flask app with SQLAlchemy and connecting it to a SQLite database.',
+            code: `from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
-
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///blog.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
-db = SQLAlchemy(app)
-
-# Define models
+db = SQLAlchemy(app)`
+            },
+            {
+            title: 'Define Models (User & Post)',
+            description: 'Define your data schema as Python classes. Each class becomes a database table.',
+            code: `# Define models
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
@@ -311,12 +353,19 @@ class Post(db.Model):
     title = db.Column(db.String(100), nullable=False)
     content = db.Column(db.Text, nullable=False)
     date_posted = db.Column(db.DateTime, default=datetime.utcnow)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
-
-# Create tables
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)`
+            },
+            {
+            title: 'Create Tables from Models',
+            description: 'Use Flask\'s application context to initialize the database and create all the defined tables.',
+            code: `# Create tables
 with app.app_context():
     db.create_all()`
+            }
+          ]
+           
         },
+     
         interactiveCode: {
           defaultCode: `# Flask Database Operations Demo
 from flask import Flask, jsonify, request
@@ -465,14 +514,21 @@ print("📊 Final Post Count:", len(db.posts))`,
         codeExample: {
           language: 'python',
           filename: 'api_blueprint.py',
+          examples: [
+        {
+          title: 'API Blueprint Setup',
+          description: 'Create a Flask Blueprint for organizing API routes with a versioned prefix.',
           code: `from flask import Blueprint, request, jsonify, current_app
 from functools import wraps
 import jwt
 from datetime import datetime, timedelta
 
-api = Blueprint('api', __name__, url_prefix='/api/v1')
-
-# Authentication decorator
+api = Blueprint('api', __name__, url_prefix='/api/v1')`
+        },
+        {
+          title: 'Authentication Decorator',
+          description: 'Protect API endpoints using JWT tokens passed in the Authorization header.',
+          code: `# Authentication decorator
 def token_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
@@ -488,9 +544,12 @@ def token_required(f):
             return jsonify({'error': 'Token is invalid'}), 401
         
         return f(*args, **kwargs)
-    return decorated
-
-# Input validation decorator
+    return decorated`
+        },
+        {
+          title: 'Input Validation Decorator',
+          description: 'Ensure that requests include JSON data and all required fields before processing.',
+          code: `# Input validation decorator
 def validate_json(*required_fields):
     def decorator(f):
         @wraps(f)
@@ -510,6 +569,8 @@ def validate_json(*required_fields):
             return f(*args, **kwargs)
         return decorated
     return decorator`
+           }
+         ]
         },
         interactiveCode: {
           defaultCode: `# Flask API Best Practices Demo

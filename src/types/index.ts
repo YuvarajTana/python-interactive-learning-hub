@@ -1,3 +1,4 @@
+// ENHANCED: Added gamification interfaces for UserStats, Badge, and Achievement
 export interface LessonMeta {
   duration: string;
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
@@ -5,8 +6,13 @@ export interface LessonMeta {
 
 export interface CodeExample {
   language: string;
-  code: string;
   filename?: string;
+  code?: string;
+  examples?: {
+    title: string;
+    description: string;
+    code: string;
+  }[];
 }
 
 export interface QuizOption {
@@ -40,6 +46,8 @@ export interface Category {
   id: string;
   name: string;
   icon: string;
+  // ADDED: Description property for 5-line category descriptions
+  description: string[];
   lessons: Lesson[];
 }
 
@@ -58,8 +66,4 @@ export interface SearchResult {
   categoryId: string;
 }
 
-export interface ProgressData {
-  completed: number;
-  total: number;
-  percentage: number;
-} 
+

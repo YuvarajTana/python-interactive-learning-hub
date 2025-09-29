@@ -1,9 +1,18 @@
+// ENHANCED: FastAPI lessons with modern API development content and 5-line descriptions
 import type { Category } from '../../types';
 
 export const fastapiCategory: Category = {
   id: 'fastapi',
   name: 'FastAPI',
   icon: '⚡',
+  // ADDED: 5-line description about FastAPI modern features and capabilities
+  description: [
+    "Discover FastAPI, a modern and high-performance web framework for building APIs with Python 3.6+ type hints.",
+    "Learn to create auto-documented APIs with built-in data validation, serialization, and authentication.",
+    "Master async/await programming, dependency injection, and advanced features like background tasks.",
+    "Build production-ready APIs with automatic OpenAPI documentation, testing, and security best practices.",
+    "Deploy scalable FastAPI applications with Docker, database integration, and performance optimization."
+  ],
   lessons: [
     {
       id: 'fastapi-setup',
@@ -18,10 +27,13 @@ export const fastapiCategory: Category = {
         codeExample: {
           language: 'python',
           filename: 'main.py',
+          examples: [
+        {
+          title: 'FastAPI Application Setup',
+          description: 'Initialize a FastAPI application with metadata and documentation routes.',
           code: `from fastapi import FastAPI, HTTPException
 from typing import Optional
 import uvicorn
-
 # Create FastAPI application with metadata
 app = FastAPI(
     title="Learning API",
@@ -29,39 +41,53 @@ app = FastAPI(
     version="1.0.0",
     docs_url="/docs",  # Swagger UI
     redoc_url="/redoc"  # ReDoc
-)
-
-# Root endpoint
+)`
+        },
+        {
+            title: 'Root Endpoint',
+          description: 'Define a basic root endpoint that returns a welcome message and documentation links.',
+          code: `# Root endpoint
 @app.get("/")
 async def root():
     return {
         "message": "Welcome to FastAPI!",
         "docs": "/docs",
         "redoc": "/redoc"
-    }
-
-# Path parameters with type hints
+    }`
+        },
+        {
+            title: 'Path Parameters',
+          description: 'Use path parameters with type hints to fetch specific users.',
+          code: `# Path parameters with type hints
 @app.get("/users/{user_id}")
 async def get_user(user_id: int):
     if user_id < 1:
         raise HTTPException(status_code=400, detail="Invalid user ID")
-    return {"user_id": user_id, "name": f"User {user_id}"}
-
-# Query parameters
+    return {"user_id": user_id, "name": f"User {user_id}"}`
+        },
+        {
+            title: 'Query Parameters',
+          description: 'Accept query parameters to filter and paginate items.',
+          code: `# Query parameters
 @app.get("/items/")
 async def read_items(skip: int = 0, limit: int = 10, q: Optional[str] = None):
     items = [{"id": i, "name": f"Item {i}"} for i in range(skip, skip + limit)]
     if q:
         items = [item for item in items if q.lower() in item["name"].lower()]
-    return {"items": items, "total": len(items)}
-
-# Health check endpoint
+    return {"items": items, "total": len(items)}`
+        },
+        {
+            title: 'Health Check Endpoint',
+          description: 'Add a health check route for monitoring API status.',
+          code: `# Health check endpoint
 @app.get("/health")
 async def health_check():
     return {"status": "healthy", "framework": "FastAPI"}
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)`
+        }
+    ]
         },
         interactiveCode: {
           defaultCode: `# FastAPI Framework Demo
@@ -436,6 +462,10 @@ Posts: 1`
         codeExample: {
           language: 'python',
           filename: 'database.py',
+          examples: [
+        {
+          title: 'Database Setup',
+          description: 'Configure SQLAlchemy engine, session, and base model class for database integration.',
           code: `from sqlalchemy import create_engine, Column, Integer, String, DateTime, Boolean, ForeignKey
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, relationship
@@ -449,9 +479,12 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 SQLALCHEMY_DATABASE_URL = "sqlite:///./test.db"
 engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
-
-# Models
+Base = declarative_base()`
+        },
+        {
+            title: 'User Model',
+          description: 'Define the User model with authentication fields and relationship to posts.',
+          code: `# Models
 class User(Base):
     __tablename__ = "users"
     
@@ -462,9 +495,12 @@ class User(Base):
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
     
-    posts = relationship("Post", back_populates="author")
-
-class Post(Base):
+    posts = relationship("Post", back_populates="author")`
+        },
+        {
+            title: 'Post Model',
+          description: 'Define the Post model and establish a relationship with the User model.',
+          code: `class Post(Base):
     __tablename__ = "posts"
     
     id = Column(Integer, primary_key=True, index=True)
@@ -473,23 +509,32 @@ class Post(Base):
     author_id = Column(Integer, ForeignKey("users.id"))
     created_at = Column(DateTime, default=datetime.utcnow)
     
-    author = relationship("User", back_populates="posts")
-
-# Authentication
+    author = relationship("User", back_populates="posts")`
+        },
+        {
+            title: 'Authentication Configuration',
+          description: 'Set up JWT configuration, password hashing, and FastAPI security dependencies.',
+          code: `# Authentication
 SECRET_KEY = "your-secret-key"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-security = HTTPBearer()
-
-def verify_password(plain_password, hashed_password):
+security = HTTPBearer()`
+        },
+        {
+           title: 'Password Hashing & Verification',
+          description: 'Use Passlib to securely hash and verify passwords.',
+          code: `def verify_password(plain_password, hashed_password):
     return pwd_context.verify(plain_password, hashed_password)
 
 def get_password_hash(password):
-    return pwd_context.hash(password)
-
-def create_access_token(data: dict, expires_delta: timedelta = None):
+    return pwd_context.hash(password)`
+        },
+        {
+          title: 'JWT Token Creation',
+          description: 'Create access tokens with expiration using the JOSE library.',
+          code: `def create_access_token(data: dict, expires_delta: timedelta = None):
     to_encode = data.copy()
     if expires_delta:
         expire = datetime.utcnow() + expires_delta
@@ -498,6 +543,8 @@ def create_access_token(data: dict, expires_delta: timedelta = None):
     to_encode.update({"exp": expire})
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt`
+        }
+    ]
         },
         interactiveCode: {
           defaultCode: `# FastAPI Database & Authentication Demo
@@ -768,6 +815,10 @@ Active sessions: 1`
         codeExample: {
           language: 'python',
           filename: 'advanced.py',
+          examples: [
+        {
+          title: 'FastAPI App Configuration',
+          description: 'Initialize a FastAPI app with metadata, OpenAPI tags, and versioning.',
           code: `from fastapi import FastAPI, BackgroundTasks, WebSocket, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -785,9 +836,12 @@ app = FastAPI(
         {"name": "background", "description": "Background task operations"},
         {"name": "cache", "description": "Caching operations"}
     ]
-)
-
-# Middleware
+)`
+        },
+        {
+           title: 'CORS & GZip Middleware',
+          description: 'Add middleware for CORS and GZip compression to handle cross-origin requests and optimize responses.',
+          code: `# Middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -795,18 +849,24 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.add_middleware(GZipMiddleware, minimum_size=1000)
-
-# Custom middleware for request timing
+app.add_middleware(GZipMiddleware, minimum_size=1000)`
+        },
+        {
+            title: 'Custom Middleware',
+          description: 'Measure request processing time and add it to response headers.',
+          code: `# Custom middleware for request timing
 @app.middleware("http")
 async def add_process_time_header(request, call_next):
     start_time = time.time()
     response = await call_next(request)
     process_time = time.time() - start_time
     response.headers["X-Process-Time"] = str(process_time)
-    return response
-
-# Background tasks
+    return response`
+        },
+        {
+            title: 'Background Tasks',
+          description: 'Use BackgroundTasks to run long-running jobs (like sending emails) without delaying the API response.',
+          code: `# Background tasks
 def send_notification_email(email: str, message: str):
     """Simulate sending email notification."""
     time.sleep(2)  # Simulate email sending delay
@@ -819,9 +879,12 @@ async def send_notification(
     background_tasks: BackgroundTasks
 ):
     background_tasks.add_task(send_notification_email, email, message)
-    return {"message": "Notification will be sent in background"}
-
-# WebSocket for real-time communication
+    return {"message": "Notification will be sent in background"}`
+        },
+        {
+           title: 'WebSocket Connection Manager',
+          description: 'Enable real-time communication between clients via WebSockets.',
+          code: `# WebSocket for real-time communication
 class ConnectionManager:
     def __init__(self):
         self.active_connections: List[WebSocket] = []
@@ -848,6 +911,8 @@ async def websocket_endpoint(websocket: WebSocket, client_id: int):
             await manager.broadcast(f"Client #{client_id}: {data}")
     except:
         manager.disconnect(websocket)`
+        }
+    ]
         },
         interactiveCode: {
           defaultCode: `# Advanced FastAPI Features Demo

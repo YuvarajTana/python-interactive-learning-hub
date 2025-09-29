@@ -22,6 +22,8 @@ export function LessonContent() {
     );
   }
 
+  const codeExample = lesson.content.codeExample;
+
   return (
     <motion.div
       className="main-content"
@@ -39,7 +41,7 @@ export function LessonContent() {
         >
           {lesson.title}
         </motion.h1>
-        
+
         <motion.p
           className="lesson-subtitle"
           initial={{ opacity: 0, y: -10 }}
@@ -79,18 +81,38 @@ export function LessonContent() {
         </motion.div>
       )}
 
-      {/* Code Example */}
-      {lesson.content.codeExample && (
+      {/* Code Example (Single or Multi Block) */}
+      {codeExample && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <CodeWindow
-            filename={lesson.content.codeExample.filename || 'example.py'}
-            language={lesson.content.codeExample.language}
-            code={lesson.content.codeExample.code}
-          />
+          {/* Multiple examples */}
+          {codeExample.examples && codeExample.examples.length > 0 ? (
+            codeExample.examples.map((ex, index) => (
+              <div key={index}>
+                <div className="code-explanation">
+                  <span className="explanation-icon">💬</span>
+                  <strong>{ex.title}:</strong> {ex.description}
+                </div>
+                <CodeWindow
+                  filename={codeExample.filename || 'example.py'}
+                  language={codeExample.language || 'python'}
+                  code={ex.code}
+                />
+              </div>
+            ))
+          ) : (
+            // Single code block
+            codeExample.code && (
+              <CodeWindow
+                filename={codeExample.filename || 'example.py'}
+                language={codeExample.language || 'python'}
+                code={codeExample.code}
+              />
+            )
+          )}
         </motion.div>
       )}
 
@@ -119,4 +141,4 @@ export function LessonContent() {
       )}
     </motion.div>
   );
-} 
+}

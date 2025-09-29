@@ -1,13 +1,12 @@
 import React, { createContext, useContext, useReducer } from 'react';
 import type { ReactNode } from 'react';
-import type { AppState, SearchResult, ProgressData } from '../types';
+import type { AppState, SearchResult } from '../types';
 import { categories, getAllLessons } from '../data/lessons';
 
 interface AppContextType {
   state: AppState;
   dispatch: React.Dispatch<AppAction>;
   searchResults: SearchResult[];
-  progressData: ProgressData;
 }
 
 type AppAction =
@@ -23,7 +22,7 @@ const initialState: AppState = {
   currentLesson: 'core-concepts',
   completedLessons: new Set(),
   searchQuery: '',
-  showShortcuts: false,
+  showShortcuts: false
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -47,6 +46,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
     case 'COMPLETE_LESSON':
       const newCompleted = new Set(state.completedLessons);
       newCompleted.add(action.payload);
+      
       return {
         ...state,
         completedLessons: newCompleted,
@@ -67,7 +67,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
     case 'RESET_PROGRESS':
       return {
         ...state,
-        completedLessons: new Set(),
+        completedLessons: new Set()
       };
     
     default:
@@ -94,20 +94,10 @@ function AppProvider({ children }: { children: ReactNode }) {
         }))
     : [];
 
-  // Calculate progress data
-  const totalLessons = allLessons.length;
-  const completedCount = state.completedLessons.size;
-  const progressData: ProgressData = {
-    completed: completedCount,
-    total: totalLessons,
-    percentage: Math.round((completedCount / totalLessons) * 100),
-  };
-
   const value = {
     state,
     dispatch,
     searchResults,
-    progressData,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
